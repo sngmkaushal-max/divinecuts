@@ -82,7 +82,7 @@
     var bad = null;
     form.querySelectorAll('[required]').forEach(function (f) {
       var value = (f.value || '').trim();
-      var ok = value !== '' && (f.type !== 'email' || /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value));
+      var ok = value !== '' && (f.type !== 'email' || /^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(value));
       f.setAttribute('aria-invalid', ok ? 'false' : 'true');
       if (!ok && !bad) bad = f;
     });
