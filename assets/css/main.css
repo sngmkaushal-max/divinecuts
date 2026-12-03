@@ -568,3 +568,29 @@ table{width:100%;border-collapse:collapse;}
 }
 .dc-post__media img{aspect-ratio:16/9;}
 picture{display:contents;}
+
+/* Premium conversion polish — buyer-first layout, calmer surfaces, clearer hierarchy */
+.dc-header{backdrop-filter:saturate(130%) blur(12px);}
+.dc-brand__mark{box-shadow:0 8px 24px rgba(166,28,35,.18);}
+.dc-hero__grid{gap:clamp(28px,5vw,76px);}
+.dc-hero__copy{max-width:650px;}
+.dc-hero__copy p{max-width:60ch;color:var(--dc-ink-soft);}
+.dc-hero__media{border-radius:8px;overflow:hidden;box-shadow:0 26px 70px rgba(15,19,23,.14);}
+.dc-tile,.dc-post,.dc-card{border-radius:7px;overflow:hidden;box-shadow:0 10px 34px rgba(15,19,23,.045);transition:transform .22s ease,box-shadow .22s ease;}
+.dc-tile:hover,.dc-post:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(15,19,23,.11);}
+.dc-btn{border-radius:4px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;}
+.dc-btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(15,19,23,.12);text-decoration:none;}
+.dc-section--buyer{background:linear-gradient(135deg,#11171c 0%,#202930 68%,#151b20 100%);color:#eef0f1;padding-block:clamp(56px,7vw,96px);}
+.dc-section--buyer h2{color:#fff;font-size:clamp(2.2rem,4.8vw,4rem);}
+.dc-section--buyer h2 em{font-style:normal;color:#c8a96e;}
+.dc-buyer-intro{max-width:740px;margin-bottom:clamp(30px,4vw,52px);}
+.dc-buyer-kicker{display:inline-block;color:#c8a96e;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:600;margin-bottom:14px;}
+.dc-buyer-intro p{color:#c9d0d5;max-width:62ch;}
+.dc-buyer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.dc-buyer-card{display:flex;flex-direction:column;gap:13px;min-height:190px;padding:clamp(20px,2.4vw,30px);border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));color:#fff;border-radius:5px;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+.dc-buyer-card:hover{background:rgba(255,255,255,.1);border-color:rgba(200,169,110,.55);transform:translateY(-3px);text-decoration:none;}
+.dc-buyer-card span{font-size:.68rem;letter-spacing:.16em;color:#c8a96e;font-weight:600;}
+.dc-buyer-card strong{font-family:var(--dc-display);font-size:clamp(1.25rem,2vw,1.8rem);line-height:1.05;}
+.dc-buyer-card small{color:#b7c0c7;line-height:1.5;font-size:.86rem;}
+@media(max-width:760px){.dc-buyer-grid{grid-template-columns:1fr;}.dc-buyer-card{min-height:145px;}}
+@media(prefers-reduced-motion:reduce){.dc-tile,.dc-post,.dc-card,.dc-btn,.dc-buyer-card{transition:none;}}
