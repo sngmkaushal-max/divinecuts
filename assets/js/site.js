@@ -82,7 +82,7 @@
     var bad = null;
     form.querySelectorAll('[required]').forEach(function (f) {
       var value = (f.value || '').trim();
-      var ok = value !== '' && (f.type !== 'email' || /^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(value));
+      var ok = value !== '' && (f.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
       f.setAttribute('aria-invalid', ok ? 'false' : 'true');
       if (!ok && !bad) bad = f;
     });
@@ -107,8 +107,8 @@
       ? 'mailto:' + TO + '?subject=' + encodeURIComponent('Quotation request: ' + product) + '&body=' + encodeURIComponent(text)
       : 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: 'generate_lead', lead_method: mode, lead_product: product });
-    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { method: mode });
+    window.dataLayer.push({ event: 'enquiry_prepared', lead_method: mode, lead_product: product });
+    if (typeof window.gtag === 'function') window.gtag('event', 'enquiry_prepared', { method: mode });
     var notice = document.getElementById('dc-sent');
     if (notice) { notice.hidden = false; notice.textContent = mode === 'email' ? 'Your email app is opening with the enquiry prepared. Please send the email to complete your request.' : 'WhatsApp is opening with your enquiry prepared. Please press Send in WhatsApp to complete your request.'; }
     if (mode === 'email') { window.location.href = url; }
